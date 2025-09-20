@@ -1,0 +1,19 @@
+trigger:
+- main   # or your default branch
+
+pool:
+  name: test   # 👈 the agent pool you created in DevOps
+
+
+steps:
+- script: echo "Hello from Proxmox self-hosted agent!"
+  displayName: "Test agent connectivity"
+
+- script: |
+    echo "Node.js version:"
+    node -v
+    echo "NPM version:"
+    npm -v
+    echo "OS info:"
+    uname -a
+  displayName: "Check installed tools"
